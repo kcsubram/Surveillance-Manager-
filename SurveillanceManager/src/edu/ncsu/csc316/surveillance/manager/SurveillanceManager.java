@@ -17,11 +17,12 @@ public class SurveillanceManager {
     // Add private fields, as necessary
     private Map<String, Person> people;
     private Map<String, List<Call>> callsByPerson;
-    
+  
     public SurveillanceManager(String peopleFile, String callFile) throws FileNotFoundException {
         this(peopleFile, callFile, DataStructure.UNORDEREDLINKEDMAP);
     }
 
+    
     public SurveillanceManager(String peopleFile, String callFile, DataStructure mapType)
             throws FileNotFoundException {
         DSAFactory.setListType(DataStructure.SINGLYLINKEDLIST);
@@ -36,20 +37,7 @@ public class SurveillanceManager {
         List<Person> personList = InputReader.readPersonData(peopleFile);
         List<Call> callList = InputReader.readCallData(callFile);
 
-        // Populate the people map
-        for (Person person : personList) {
-            people.put(person.getPhoneNumber(), person);
-        }
 
-        // Populate the callsByPerson map
-        for (Call call : callList) {
-            for (String phoneNumber : call.getPhoneNumbers()) {
-                if (callsByPerson.get(phoneNumber) == null) {
-                    callsByPerson.put(phoneNumber, DSAFactory.getIndexedList());
-                }
-                callsByPerson.get(phoneNumber).addLast(call);
-            }
-        }
     }
 
     public SurveillanceManager(List<Person> personList, List<Call> callList, DataStructure mapType) {

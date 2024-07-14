@@ -95,7 +95,6 @@ public class SurveillanceManagerTest {
 
     @Test(expected = FileNotFoundException.class)
     public void testFileNotFound() throws FileNotFoundException {
-        // Test for a scenario where files are not found
-        new SurveillanceManager("invalid_people_file.txt", "invalid_calls_file.txt");
+        new ReportManager("people.txt", "calls.txt",DataStructure.UNORDEREDLINKEDMAP );
     }
 }

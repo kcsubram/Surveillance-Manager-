@@ -23,10 +23,6 @@ public class ReportManager {
 
 	public ReportManager(String peopleFile, String callFile, DataStructure mapType) throws FileNotFoundException {
 		manager = new SurveillanceManager(peopleFile, callFile, mapType);
-		DSAFactory.setListType(DataStructure.ARRAYBASEDLIST);
-		DSAFactory.setComparisonSorterType(Algorithm.QUICKSORT);
-		DSAFactory.setNonComparisonSorterType(Algorithm.RADIX_SORT);
-		DSAFactory.setMapType(mapType);
 		// Add any additional initialization code, as needed
 	}
 	

@@ -60,6 +60,6 @@ public class ReportManagerTest {
 
     @Test(expected = FileNotFoundException.class)
     public void testFileNotFound() throws FileNotFoundException {
-        new ReportManager("invalid_people_file.txt", "invalid_calls_file.txt");
+        new ReportManager("calls.txt", "people.txt",DataStructure.UNORDEREDLINKEDMAP );
     }
 }
