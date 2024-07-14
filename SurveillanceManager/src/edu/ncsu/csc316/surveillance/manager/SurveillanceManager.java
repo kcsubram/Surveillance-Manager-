@@ -41,6 +41,14 @@ public class SurveillanceManager {
         for (Person person : personList) {
             people.put(person.getPhoneNumber(), person);
         }
+        for (Call call : callList) {
+            for (String phoneNumber : call.getPhoneNumbers()) {
+                if (callsByPerson.get(phoneNumber) == null) {
+                    callsByPerson.put(phoneNumber, DSAFactory.getIndexedList());
+                }
+                callsByPerson.get(phoneNumber).addLast(call);
+            }
+        }
     }
 
     public SurveillanceManager(List<Person> personList, List<Call> callList, DataStructure mapType) {

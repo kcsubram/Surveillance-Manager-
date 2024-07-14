@@ -24,7 +24,7 @@ public class ReportManager {
 	public ReportManager(String peopleFile, String callFile, DataStructure mapType) throws FileNotFoundException {
 		manager = new SurveillanceManager(peopleFile, callFile, mapType);
 		// Add any additional initialization code, as needed
-	}
+	}	
 	
     public ReportManager(SurveillanceManager manager) {
         this.manager = manager;

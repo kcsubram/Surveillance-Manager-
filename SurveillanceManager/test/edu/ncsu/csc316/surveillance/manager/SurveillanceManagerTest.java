@@ -2,8 +2,13 @@ package edu.ncsu.csc316.surveillance.manager;
 
 import static org.junit.Assert.*;
 
+import java.io.File;
 import java.io.FileNotFoundException;
+import java.io.FileWriter;
+import java.io.IOException;
+import java.io.PrintWriter;
 import java.time.LocalDateTime;
+import java.util.Arrays;
 
 import org.junit.Before;
 import org.junit.Test;
@@ -92,7 +97,40 @@ public class SurveillanceManagerTest {
 
         // Add more assertions based on the expected hop results in the test data
     }
+    
+    @SuppressWarnings("unchecked")
+	@Test
+    public void testConstructorWithFileInputs() throws IOException {
+        // Create temporary files for people and calls data
+        File peopleFile = File.createTempFile("people", ".txt");
+        File callsFile = File.createTempFile("calls", ".txt");
 
+        // Write test data to the people file
+        try (PrintWriter writer = new PrintWriter(new FileWriter(peopleFile))) {
+            writer.println("1234567890,John,Doe");
+            writer.println("0987654321,Jane,Smith");
+            writer.println("1122334455,Jim,Brown");
+        }
+
+        // Write test data to the calls file
+        try (PrintWriter writer = new PrintWriter(new FileWriter(callsFile))) {
+            writer.println("1,Wed Nov 16 03:42:00 EST 2022,120,1234567890|0987654321");
+            writer.println("2,Mon Aug 03 02:54:39 EDT 2020,90,0987654321|1122334455");
+            writer.println("3,Fri Jul 14 12:30:45 EDT 2023,150,1234567890|1122334455");
+        }
+
+        // Instantiate the SurveillanceManager with the created files
+        SurveillanceManager manager = new SurveillanceManager(peopleFile.getAbsolutePath(), callsFile.getAbsolutePath());
+
+        // Perform assertions to verify the correctness of the constructor
+        assertNotNull(manager);
+        assertEquals(2, manager.getPeople().size());
+        assertEquals(3, manager.getCallsByPerson().size());
+
+        // Clean up temporary files
+        peopleFile.delete();
+        callsFile.delete();
+    }
     @Test(expected = FileNotFoundException.class)
     public void testFileNotFound() throws FileNotFoundException {
         new ReportManager("people.txt", "calls.txt",DataStructure.UNORDEREDLINKEDMAP );
