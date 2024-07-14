@@ -37,7 +37,10 @@ public class SurveillanceManager {
         List<Person> personList = InputReader.readPersonData(peopleFile);
         List<Call> callList = InputReader.readCallData(callFile);
 
-
+        // Populate the people map
+        for (Person person : personList) {
+            people.put(person.getPhoneNumber(), person);
+        }
     }
 
     public SurveillanceManager(List<Person> personList, List<Call> callList, DataStructure mapType) {
