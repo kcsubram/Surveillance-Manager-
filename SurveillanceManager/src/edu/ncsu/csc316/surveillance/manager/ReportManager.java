@@ -36,11 +36,9 @@ public class ReportManager {
         for (Map.Entry<String, List<Call>> entry : map.entrySet()) {
             String phoneNumber = entry.getKey();
             Person person = people.get(phoneNumber);
-            if (person != null) {
-                result.append(String.format("Calls involving %s (%s %s):\n", phoneNumber, person.getFirst(), person.getLast()));
-                for (Call call : entry.getValue()) {
-                    result.append("  ").append(call.toString()).append("\n");
-                }
+            result.append(String.format("Calls involving %s (%s %s):\n", phoneNumber, person.getFirst(), person.getLast()));
+            for (Call call : entry.getValue()) {
+                result.append("  ").append(call.toString()).append("\n");
             }
         }
         return result.toString();
@@ -49,11 +47,11 @@ public class ReportManager {
     public String getPeopleCoveredByWarrant(int hops, String originPhoneNumber) {
         Map<String, Integer> map = manager.getPeopleByHop(originPhoneNumber);
         Map<String, Person> people = manager.getPeople();
+        if (map.isEmpty()) {
+            return "No calls exist in the call logs.";
+        }
         Person originPerson = people.get(originPhoneNumber);
         if (originPerson == null) {
-            return "No people information was provided.";
-        }
-        if (map.isEmpty()) {
             return "No calls exist in the call logs.";
         }
         StringBuilder result = new StringBuilder();
