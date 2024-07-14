@@ -50,7 +50,7 @@ public class ReportManager {
         Map<String, Person> people = manager.getPeople();
         Person originPerson = people.get(originPhoneNumber);
         if (originPerson == null) {
-            return "Origin phone number not found in the records.";
+            return "No people information was provided.";
         }
         StringBuilder result = new StringBuilder();
         result.append(String.format("Phone numbers covered by a %d-hop warrant originating from %s (%s %s):\n",
