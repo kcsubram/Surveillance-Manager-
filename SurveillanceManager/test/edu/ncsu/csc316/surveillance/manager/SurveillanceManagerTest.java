@@ -121,7 +121,7 @@ public class SurveillanceManagerTest {
 
         // Instantiate the SurveillanceManager with the created files
         SurveillanceManager manager = new SurveillanceManager(peopleFile.getAbsolutePath(), callsFile.getAbsolutePath());
-
+        ReportManager reportManager = new ReportManager(peopleFile.getAbsolutePath(), callsFile.getAbsolutePath());
         // Perform assertions to verify the correctness of the constructor
         assertNotNull(manager);
         assertEquals(2, manager.getPeople().size());
