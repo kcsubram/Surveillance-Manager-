@@ -14,32 +14,32 @@ import edu.ncsu.csc316.surveillance.io.InputReader;
 
 public class SurveillanceManager {
 
+    // Add private fields, as necessary
     private Map<String, Person> people;
     private Map<String, List<Call>> callsByPerson;
+  
+    public SurveillanceManager(String peopleFile, String callFile) throws FileNotFoundException {
+        this(peopleFile, callFile, DataStructure.UNORDEREDLINKEDMAP);
+    }
 
+    
     public SurveillanceManager(String peopleFile, String callFile, DataStructure mapType)
             throws FileNotFoundException {
         DSAFactory.setListType(DataStructure.SINGLYLINKEDLIST);
         DSAFactory.setComparisonSorterType(Algorithm.INSERTION_SORT);
         DSAFactory.setNonComparisonSorterType(Algorithm.COUNTING_SORT);
         DSAFactory.setMapType(mapType);
-
+        
         people = DSAFactory.getMap(null);
         callsByPerson = DSAFactory.getMap(null);
 
+        // Read the data from the files
         List<Person> personList = InputReader.readPersonData(peopleFile);
         List<Call> callList = InputReader.readCallData(callFile);
 
+        // Populate the people map
         for (Person person : personList) {
             people.put(person.getPhoneNumber(), person);
-        }
-
-        for (Call call : callList) {
-            for (String phoneNumber : call.getPhoneNumbers()) {
-                if (callsByPerson.get(phoneNumber) == null) {
-                    callsByPerson.put(phoneNumber, DSAFactory.getIndexedList());
-                }
-            }
         }
     }
 
@@ -52,10 +52,12 @@ public class SurveillanceManager {
         people = DSAFactory.getMap(null);
         callsByPerson = DSAFactory.getMap(null);
 
+        // Populate the people map
         for (Person person : personList) {
             people.put(person.getPhoneNumber(), person);
         }
 
+        // Populate the callsByPerson map
         for (Call call : callList) {
             for (String phoneNumber : call.getPhoneNumbers()) {
                 if (callsByPerson.get(phoneNumber) == null) {
@@ -65,7 +67,7 @@ public class SurveillanceManager {
             }
         }
     }
-
+    
     public Map<String, Person> getPeople() {
         return people;
     }
@@ -80,7 +82,6 @@ public class SurveillanceManager {
         exploreCalls(originPhoneNumber, peopleByHop, 0, visited);
         return peopleByHop;
     }
-
     private void exploreCalls(String phoneNumber, Map<String, Integer> peopleByHop, int hops, Map<String, Boolean> visited) {
         if (visited.get(phoneNumber) != null && visited.get(phoneNumber)) {
             return;
