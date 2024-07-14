@@ -1,7 +1,12 @@
 package edu.ncsu.csc316.surveillance.manager;
 
 import java.io.FileNotFoundException;
-import java.time.format.DateTimeFormatter;
+
+
+import edu.ncsu.csc316.dsa.list.List;
+import edu.ncsu.csc316.dsa.map.Map;
+import edu.ncsu.csc316.surveillance.data.Call;
+import edu.ncsu.csc316.surveillance.data.Person;
 import edu.ncsu.csc316.surveillance.dsa.Algorithm;
 import edu.ncsu.csc316.surveillance.dsa.DSAFactory;
 import edu.ncsu.csc316.surveillance.dsa.DataStructure;
@@ -9,32 +14,52 @@ import edu.ncsu.csc316.surveillance.dsa.DataStructure;
 public class ReportManager {
 
 	private SurveillanceManager manager;
-	private final DateTimeFormatter dateFormat = DateTimeFormatter.ofPattern("M/d/yyyy");
-	private final DateTimeFormatter timeFormat = DateTimeFormatter.ofPattern("H:mm:ss a");
 	
 	// Add any additional fields, as needed
 
 	public ReportManager(String peopleFile, String callFile) throws FileNotFoundException {
-		this(peopleFile, callsFile, /* Set your data structure for the map */);
+		this(peopleFile, callFile, DataStructure.UNORDEREDLINKEDMAP);
 	}
 
 	public ReportManager(String peopleFile, String callFile, DataStructure mapType) throws FileNotFoundException {
 		manager = new SurveillanceManager(peopleFile, callFile, mapType);
-		DSAFactory.setListType(/* Set your data structure for the list */);
-		DSAFactory.setComparisonSorterType(/* Set your comparison-based sorting algorithm */);
-		DSAFactory.setNonComparisonSorterType(/* Set your non-comparison-based sorting algorithm */);
+		DSAFactory.setListType(DataStructure.ARRAYBASEDLIST);
+		DSAFactory.setComparisonSorterType(Algorithm.QUICKSORT);
+		DSAFactory.setNonComparisonSorterType(Algorithm.RADIX_SORT);
 		DSAFactory.setMapType(mapType);
 		// Add any additional initialization code, as needed
 	}
 
 	public String getCallsByPerson() {
-        // TODO: Complete this method
+        Map<String, List<Call>> map = manager.getCallsByPerson();
+        Map<String, Person> people = manager.getPeople();
+        StringBuilder result = new StringBuilder();
+        for (Map.Entry<String, List<Call>> entry : map.entrySet()) {
+            String phoneNumber = entry.getKey();
+            Person person = people.get(phoneNumber);
+            result.append(String.format("Calls involving %s (%s %s):\n", phoneNumber, person.getFirst(), person.getLast()));
+            for (Call call : entry.getValue()) {
+                result.append("  ").append(call.toString()).append("\n");
+            }
+        }
+        return result.toString();
 	}
 
 	public String getPeopleCoveredByWarrant(int hops, String originPhoneNumber) {
-        // TODO: Complete this method
+        Map<String, Integer> map = manager.getPeopleByHop(originPhoneNumber);
+        Map<String, Person> people = manager.getPeople();
+        StringBuilder result = new StringBuilder();
+        result.append(String.format("Phone numbers covered by a %d-hop warrant originating from %s (%s %s):\n", 
+            hops, originPhoneNumber, people.get(originPhoneNumber).getFirst(), people.get(originPhoneNumber).getLast()));
+        for (Map.Entry<String, Integer> entry : map.entrySet()) {
+            if (entry.getValue() <= hops) {
+                String phoneNumber = entry.getKey();
+                Person person = people.get(phoneNumber);
+                result.append(String.format("%d-hop: %s (%s %s)\n", entry.getValue(), phoneNumber, person.getFirst(), person.getLast()));
+            }
+        }
+        return result.toString();
 	}
 
-    // Add other private helper methods, inner classes, etc. as needed
 }
 
