@@ -10,11 +10,11 @@ import edu.ncsu.csc316.surveillance.data.Person;
 import edu.ncsu.csc316.surveillance.dsa.Algorithm;
 import edu.ncsu.csc316.surveillance.dsa.DSAFactory;
 import edu.ncsu.csc316.surveillance.dsa.DataStructure;
+import edu.ncsu.csc316.surveillance.io.InputReader;
 
 public class ReportManager {
 
 	private SurveillanceManager manager;
-	
 	// Add any additional fields, as needed
 
 	public ReportManager(String peopleFile, String callFile) throws FileNotFoundException {
@@ -22,15 +22,13 @@ public class ReportManager {
 	}
 
 	public ReportManager(String peopleFile, String callFile, DataStructure mapType) throws FileNotFoundException {
-		manager = new SurveillanceManager(peopleFile, callFile, mapType);
-		// Add any additional initialization code, as needed
+        manager = new SurveillanceManager(peopleFile, callFile, mapType);
+        DSAFactory.setListType(DataStructure.ARRAYBASEDLIST);
+        DSAFactory.setMapType(mapType);
 	}	
 	
     public ReportManager(SurveillanceManager manager) {
-        this.manager = manager;
-        DSAFactory.setListType(DataStructure.ARRAYBASEDLIST);
-        DSAFactory.setComparisonSorterType(Algorithm.QUICKSORT);
-        DSAFactory.setNonComparisonSorterType(Algorithm.RADIX_SORT);
+    	this.manager = manager;
     }
     
 	public String getCallsByPerson() {

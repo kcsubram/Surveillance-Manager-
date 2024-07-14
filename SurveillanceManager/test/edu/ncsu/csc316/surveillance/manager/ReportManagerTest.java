@@ -2,7 +2,11 @@ package edu.ncsu.csc316.surveillance.manager;
 
 import static org.junit.Assert.*;
 
+import java.io.File;
 import java.io.FileNotFoundException;
+import java.io.FileWriter;
+import java.io.IOException;
+import java.io.PrintWriter;
 import java.time.LocalDateTime;
 
 import org.junit.Before;
