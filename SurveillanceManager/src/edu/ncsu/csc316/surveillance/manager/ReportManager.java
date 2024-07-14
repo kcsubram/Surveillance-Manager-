@@ -51,7 +51,7 @@ public class ReportManager {
         Map<String, Person> people = manager.getPeople();
         Person originPerson = people.get(originPhoneNumber);
         if (originPerson == null) {
-            return "Origin phone number not found in the records.";
+            return "No people information was provided.";
         }
         if (map.isEmpty()) {
             return "No calls exist in the call logs.";
