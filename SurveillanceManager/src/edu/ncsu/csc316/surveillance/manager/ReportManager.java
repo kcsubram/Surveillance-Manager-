@@ -6,6 +6,7 @@ import edu.ncsu.csc316.dsa.list.List;
 import edu.ncsu.csc316.dsa.map.Map;
 import edu.ncsu.csc316.surveillance.data.Call;
 import edu.ncsu.csc316.surveillance.data.Person;
+import edu.ncsu.csc316.surveillance.dsa.Algorithm;
 import edu.ncsu.csc316.surveillance.dsa.DSAFactory;
 import edu.ncsu.csc316.surveillance.dsa.DataStructure;
 
@@ -13,10 +14,12 @@ public class ReportManager {
 
     private SurveillanceManager manager;
 
+    public ReportManager(String peopleFile, String callFile) throws FileNotFoundException {
+        this(peopleFile, callFile, DataStructure.UNORDEREDLINKEDMAP);
+    }
+
     public ReportManager(String peopleFile, String callFile, DataStructure mapType) throws FileNotFoundException {
         manager = new SurveillanceManager(peopleFile, callFile, mapType);
-		DSAFactory.setListType(DataStructure.ARRAYBASEDLIST);
-		DSAFactory.setMapType(mapType);
     }
 
     public ReportManager(SurveillanceManager manager) {
