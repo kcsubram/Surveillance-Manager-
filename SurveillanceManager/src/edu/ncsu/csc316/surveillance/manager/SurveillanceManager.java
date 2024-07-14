@@ -17,10 +17,6 @@ public class SurveillanceManager {
     private Map<String, Person> people;
     private Map<String, List<Call>> callsByPerson;
 
-    public SurveillanceManager(String peopleFile, String callFile) throws FileNotFoundException {
-        this(peopleFile, callFile, DataStructure.UNORDEREDLINKEDMAP);
-    }
-
     public SurveillanceManager(String peopleFile, String callFile, DataStructure mapType)
             throws FileNotFoundException {
         DSAFactory.setListType(DataStructure.SINGLYLINKEDLIST);
@@ -43,7 +39,6 @@ public class SurveillanceManager {
                 if (callsByPerson.get(phoneNumber) == null) {
                     callsByPerson.put(phoneNumber, DSAFactory.getIndexedList());
                 }
-                callsByPerson.get(phoneNumber).addLast(call);
             }
         }
     }
