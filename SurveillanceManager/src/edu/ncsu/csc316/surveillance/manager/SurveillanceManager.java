@@ -1,11 +1,10 @@
 package edu.ncsu.csc316.surveillance.manager;
 
 import java.io.FileNotFoundException;
-import java.util.HashSet;
-import java.util.Set;
 
 import edu.ncsu.csc316.dsa.list.List;
 import edu.ncsu.csc316.dsa.map.Map;
+import edu.ncsu.csc316.dsa.map.UnorderedLinkedMap;
 import edu.ncsu.csc316.surveillance.data.Call;
 import edu.ncsu.csc316.surveillance.data.Person;
 import edu.ncsu.csc316.surveillance.dsa.Algorithm;
@@ -62,15 +61,16 @@ public class SurveillanceManager {
     }
 
     public Map<String, Integer> getPeopleByHop(String originPhoneNumber) {
-        Map<String, Integer> peopleByHop = DSAFactory.getMap(null);
-        exploreCalls(originPhoneNumber, peopleByHop, 0, new HashSet<>());
+        Map<String, Integer> peopleByHop = new UnorderedLinkedMap<>();
+        Map<String, Boolean> visited = new UnorderedLinkedMap<>();
+        exploreCalls(originPhoneNumber, peopleByHop, 0, visited);
         return peopleByHop;
     }
-    private void exploreCalls(String phoneNumber, Map<String, Integer> peopleByHop, int hops, Set<String> visited) {
-        if (visited.contains(phoneNumber)) {
+    private void exploreCalls(String phoneNumber, Map<String, Integer> peopleByHop, int hops, Map<String, Boolean> visited) {
+        if (visited.get(phoneNumber) != null && visited.get(phoneNumber)) {
             return;
         }
-        visited.add(phoneNumber);
+        visited.put(phoneNumber, true);
         if (peopleByHop.get(phoneNumber) == null || peopleByHop.get(phoneNumber) > hops) {
             peopleByHop.put(phoneNumber, hops);
         }
@@ -84,5 +84,4 @@ public class SurveillanceManager {
             }
         }
     }
-
 }

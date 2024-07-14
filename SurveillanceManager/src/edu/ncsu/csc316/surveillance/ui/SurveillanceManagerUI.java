@@ -12,10 +12,10 @@ public class SurveillanceManagerUI {
         ReportManager manager = null;
 
         System.out.println("Welcome to the Surveillance Manager");
-        System.out.print("Enter the path for people file: ");
+        System.out.print("Enter the path for the people file: ");
         String peopleFile = scanner.nextLine();
 
-        System.out.print("Enter the path for call file: ");
+        System.out.print("Enter the path for the call file: ");
         String callFile = scanner.nextLine();
 
         try {
@@ -58,3 +58,4 @@ public class SurveillanceManagerUI {
         }
     }
 }
+
