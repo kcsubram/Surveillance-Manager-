@@ -20,17 +20,18 @@ public class ReportManager {
 
     public ReportManager(String peopleFile, String callFile, DataStructure mapType) throws FileNotFoundException {
         manager = new SurveillanceManager(peopleFile, callFile, mapType);
-        DSAFactory.setListType(DataStructure.ARRAYBASEDLIST);
-        DSAFactory.setMapType(mapType);
     }
 
     public ReportManager(SurveillanceManager manager) {
         this.manager = manager;
     }
 
-	public String getCallsByPerson() {
+    public String getCallsByPerson() {
         Map<String, List<Call>> map = manager.getCallsByPerson();
         Map<String, Person> people = manager.getPeople();
+        if (map.isEmpty()) {
+            return "No calls exist in the call logs.";
+        }
         StringBuilder result = new StringBuilder();
         for (Map.Entry<String, List<Call>> entry : map.entrySet()) {
             String phoneNumber = entry.getKey();
@@ -43,18 +44,21 @@ public class ReportManager {
             }
         }
         return result.toString();
-	}
+    }
 
-	public String getPeopleCoveredByWarrant(int hops, String originPhoneNumber) {
+    public String getPeopleCoveredByWarrant(int hops, String originPhoneNumber) {
         Map<String, Integer> map = manager.getPeopleByHop(originPhoneNumber);
         Map<String, Person> people = manager.getPeople();
         Person originPerson = people.get(originPhoneNumber);
         if (originPerson == null) {
-            return "No people information was provided.";
+            return "Origin phone number not found in the records.";
+        }
+        if (map.isEmpty()) {
+            return "No calls exist in the call logs.";
         }
         StringBuilder result = new StringBuilder();
         result.append(String.format("Phone numbers covered by a %d-hop warrant originating from %s (%s %s):\n",
-            hops, originPhoneNumber, originPerson.getFirst(), originPerson.getLast()));
+                hops, originPhoneNumber, originPerson.getFirst(), originPerson.getLast()));
         for (Map.Entry<String, Integer> entry : map.entrySet()) {
             if (entry.getValue() <= hops) {
                 String phoneNumber = entry.getKey();
@@ -65,5 +69,6 @@ public class ReportManager {
             }
         }
         return result.toString();
-	}
+    }
+
 }
