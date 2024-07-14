@@ -29,7 +29,14 @@ public class ReportManager {
 		DSAFactory.setMapType(mapType);
 		// Add any additional initialization code, as needed
 	}
-
+	
+    public ReportManager(SurveillanceManager manager) {
+        this.manager = manager;
+        DSAFactory.setListType(DataStructure.ARRAYBASEDLIST);
+        DSAFactory.setComparisonSorterType(Algorithm.QUICKSORT);
+        DSAFactory.setNonComparisonSorterType(Algorithm.RADIX_SORT);
+    }
+    
 	public String getCallsByPerson() {
         Map<String, List<Call>> map = manager.getCallsByPerson();
         Map<String, Person> people = manager.getPeople();

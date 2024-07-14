@@ -52,6 +52,31 @@ public class SurveillanceManager {
         }
     }
 
+    public SurveillanceManager(List<Person> personList, List<Call> callList, DataStructure mapType) {
+        DSAFactory.setListType(DataStructure.SINGLYLINKEDLIST);
+        DSAFactory.setComparisonSorterType(Algorithm.INSERTION_SORT);
+        DSAFactory.setNonComparisonSorterType(Algorithm.COUNTING_SORT);
+        DSAFactory.setMapType(mapType);
+
+        people = DSAFactory.getMap(null);
+        callsByPerson = DSAFactory.getMap(null);
+
+        // Populate the people map
+        for (Person person : personList) {
+            people.put(person.getPhoneNumber(), person);
+        }
+
+        // Populate the callsByPerson map
+        for (Call call : callList) {
+            for (String phoneNumber : call.getPhoneNumbers()) {
+                if (callsByPerson.get(phoneNumber) == null) {
+                    callsByPerson.put(phoneNumber, DSAFactory.getIndexedList());
+                }
+                callsByPerson.get(phoneNumber).addLast(call);
+            }
+        }
+    }
+    
     public Map<String, Person> getPeople() {
         return people;
     }
