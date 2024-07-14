@@ -28,7 +28,7 @@ public class ReportManager {
         this.manager = manager;
     }
 
-    public String getCallsByPerson() {
+	public String getCallsByPerson() {
         Map<String, List<Call>> map = manager.getCallsByPerson();
         Map<String, Person> people = manager.getPeople();
         StringBuilder result = new StringBuilder();
@@ -43,9 +43,9 @@ public class ReportManager {
             }
         }
         return result.toString();
-    }
+	}
 
-    public String getPeopleCoveredByWarrant(int hops, String originPhoneNumber) {
+	public String getPeopleCoveredByWarrant(int hops, String originPhoneNumber) {
         Map<String, Integer> map = manager.getPeopleByHop(originPhoneNumber);
         Map<String, Person> people = manager.getPeople();
         Person originPerson = people.get(originPhoneNumber);
@@ -65,5 +65,5 @@ public class ReportManager {
             }
         }
         return result.toString();
-    }
+	}
 }
