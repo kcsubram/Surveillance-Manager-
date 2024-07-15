@@ -5,8 +5,17 @@ import java.util.Scanner;
 import edu.ncsu.csc316.surveillance.manager.ReportManager;
 import edu.ncsu.csc316.surveillance.dsa.DataStructure;
 
+/**
+ * The user interface for the Surveillance Manager application.
+ * Provides a command-line interface for interacting with the ReportManager.
+ */
 public class SurveillanceManagerUI {
 
+    /**
+     * The main method that launches the Surveillance Manager UI.
+     *
+     * @param args command line arguments (not used)
+     */
     public static void main(String[] args) {
         Scanner scanner = new Scanner(System.in);
         ReportManager manager = null;

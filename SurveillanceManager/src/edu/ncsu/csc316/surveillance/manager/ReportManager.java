@@ -9,24 +9,56 @@ import edu.ncsu.csc316.surveillance.data.Person;
 import edu.ncsu.csc316.surveillance.dsa.DSAFactory;
 import edu.ncsu.csc316.surveillance.dsa.DataStructure;
 
+/**
+ * ReportManager class handles generating reports based on surveillance data.
+ * It provides methods to get calls by person and to get people covered by a warrant.
+ */
 public class ReportManager {
 
+    /**
+     * The SurveillanceManager instance used to manage the surveillance data.
+     */
     private SurveillanceManager manager;
 
+    /**
+     * Constructs a ReportManager using the specified people and call files with the default data structure.
+     * 
+     * @param peopleFile the file containing people data
+     * @param callFile the file containing call data
+     * @throws FileNotFoundException if either file is not found
+     */
     public ReportManager(String peopleFile, String callFile) throws FileNotFoundException {
         this(peopleFile, callFile, DataStructure.UNORDEREDLINKEDMAP);
     }
 
+    /**
+     * Constructs a ReportManager using the specified people and call files with the specified data structure.
+     * 
+     * @param peopleFile the file containing people data
+     * @param callFile the file containing call data
+     * @param mapType the type of data structure to use for storing data
+     * @throws FileNotFoundException if either file is not found
+     */
     public ReportManager(String peopleFile, String callFile, DataStructure mapType) throws FileNotFoundException {
         manager = new SurveillanceManager(peopleFile, callFile, mapType);
         DSAFactory.setListType(DataStructure.ARRAYBASEDLIST);
         DSAFactory.setMapType(mapType);
     }
 
+    /**
+     * Constructs a ReportManager using the specified SurveillanceManager.
+     * 
+     * @param manager the SurveillanceManager to use
+     */
     public ReportManager(SurveillanceManager manager) {
         this.manager = manager;
     }
 
+    /**
+     * Generates a report of calls involving each person.
+     * 
+     * @return a string report of calls by person
+     */
     public String getCallsByPerson() {
         Map<String, List<Call>> map = manager.getCallsByPerson();
         Map<String, Person> people = manager.getPeople();
@@ -51,6 +83,13 @@ public class ReportManager {
         return result.toString();
     }
 
+    /**
+     * Generates a report of people covered by a warrant originating from a specific phone number.
+     * 
+     * @param hops the number of hops for the warrant
+     * @param originPhoneNumber the originating phone number
+     * @return a string report of people covered by the warrant
+     */
     public String getPeopleCoveredByWarrant(int hops, String originPhoneNumber) {
         Map<String, Integer> map = manager.getPeopleByHop(originPhoneNumber);
         Map<String, Person> people = manager.getPeople();
